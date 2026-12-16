@@ -88,7 +88,6 @@ contract CredentialRegistry {
     function isAuthorisedIssuer(address _issuer) public view returns (bool) {
         return authorisedIssuers[_issuer];
     }
-}
 
 // ===== Verification & Revocation: Errors =====
 error CredentialNotFound(bytes32 credentialHash);
@@ -128,6 +127,7 @@ returns (address issuer, uint256 issuedAt, CredentialStatus status) {
     Credential storage cred = credentials[credentialHash];
     if (cred.status == CredentialStatus.NotIssued)
         revert CredentialNotFound(credentialHash);
-    return (cred.issuer, cred.issuedAt, cred.status);
+return (cred.issuer, cred.issuedAt, cred.status);
+    }
 }
 
