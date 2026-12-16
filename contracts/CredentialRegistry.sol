@@ -90,3 +90,44 @@ contract CredentialRegistry {
     }
 }
 
+// ===== Verification & Revocation: Errors =====
+error CredentialNotFound(bytes32 credentialHash);
+error CredentialAlreadyRevoked(bytes32 credentialHash);
+error NotCredentialIssuer(bytes32 credentialHash, address caller);
+
+// ===== Verification & Revocation: Events =====
+event CredentialRevoked(
+    bytes32 indexed credentialHash,
+    address indexed revokedBy,
+    uint256 revokedAt
+);
+
+// ===== Verification (public) =====
+function verifyCredential(bytes32 credentialHash) external view returns (bool) {
+    return credentials[credentialHash].status == CredentialStatus.Active;
+}
+
+// ===== Revocation (issuer only) =====
+function revokeCredential(bytes32 credentialHash) external onlyIssuer {
+    Credential storage cred = credentials[credentialHash];
+
+    if (cred.status == CredentialStatus.NotIssued)
+        revert CredentialNotFound(credentialHash);
+    if (cred.status == CredentialStatus.Revoked)
+        revert CredentialAlreadyRevoked(credentialHash);
+    if (cred.issuer != msg.sender)
+        revert NotCredentialIssuer(credentialHash, msg.sender);
+
+    cred.status = CredentialStatus.Revoked;
+    emit CredentialRevoked(credentialHash, msg.sender, block.timestamp);
+}
+
+// ===== Read details =====
+function getCredential(bytes32 credentialHash) external view
+returns (address issuer, uint256 issuedAt, CredentialStatus status) {
+    Credential storage cred = credentials[credentialHash];
+    if (cred.status == CredentialStatus.NotIssued)
+        revert CredentialNotFound(credentialHash);
+    return (cred.issuer, cred.issuedAt, cred.status);
+}
+
