@@ -28,9 +28,7 @@ contract CredentialRegistry {
         admin = msg.sender;
         emit RegistryCreated(msg.sender);
     }
-    function issueCredential(bytes32 credentialHash) external {
-        require(authorisedIssuers[msg.sender], "Unauthorised issuer");
-
+    function issueCredential(bytes32 credentialHash) external onlyIssuer {
         require(credentialHash != bytes32(0), "Invalid credential hash");
 
         require(
@@ -46,4 +44,49 @@ contract CredentialRegistry {
 
         emit CredentialIssued(credentialHash, msg.sender, block.timestamp);
     }
+
+
+
+    // ===== Access Control: Errors =====
+    error NotAdmin();
+    error NotAuthorisedIssuer();
+    error ZeroAddress();
+    error IssuerAlreadyAuthorised(address issuer);
+    error IssuerNotAuthorised(address issuer);
+
+    // ===== Access Control: Events =====
+    event IssuerAdded(address indexed issuer, address indexed addedBy);
+    event IssuerRemoved(address indexed issuer, address indexed removedBy);
+
+    // ===== Access Control: Modifiers =====
+    modifier onlyAdmin() {
+        if (msg.sender != admin) revert NotAdmin();
+        _;
+    }
+
+    modifier onlyIssuer() {
+        if (!authorisedIssuers[msg.sender]) revert NotAuthorisedIssuer();
+        _;
+    }
+
+    // ===== Issuer Management =====
+    function addIssuer(address _issuer) external onlyAdmin {
+        if (_issuer == address(0)) revert ZeroAddress();
+        if (authorisedIssuers[_issuer]) revert IssuerAlreadyAuthorised(_issuer);
+
+        authorisedIssuers[_issuer] = true;
+        emit IssuerAdded(_issuer, msg.sender);
+    }
+
+    function removeIssuer(address _issuer) external onlyAdmin {
+        if (!authorisedIssuers[_issuer]) revert IssuerNotAuthorised(_issuer);
+
+        authorisedIssuers[_issuer] = false;
+        emit IssuerRemoved(_issuer, msg.sender);
+    }
+
+    function isAuthorisedIssuer(address _issuer) public view returns (bool) {
+        return authorisedIssuers[_issuer];
+    }
 }
+
