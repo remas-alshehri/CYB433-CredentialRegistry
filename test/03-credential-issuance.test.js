@@ -41,7 +41,7 @@ describe("Credential Issuance", function () {
   it("rejects an empty credential hash", async function () {
     await expect(
       registry.connect(issuer).issueCredential(ethers.ZeroHash)
-    ).to.be.revertedWith("Invalid credential hash");
+    ).to.be.revertedWithCustomError(registry, "InvalidCredentialHash");
   });
 
   it("rejects duplicate credentials", async function () {
@@ -49,7 +49,7 @@ describe("Credential Issuance", function () {
 
     await expect(
       registry.connect(issuer).issueCredential(credentialHash)
-    ).to.be.revertedWith("Credential already issued");
+    ).to.be.revertedWithCustomError(registry, "CredentialAlreadyIssued");
   });
 
   it("rejects a removed issuer", async function () {
