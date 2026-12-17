@@ -81,7 +81,7 @@ describe("Credential Verification & Revocation", function () {
   it("does not allow re-issuing a revoked credential", async function () {
     await registry.connect(issuer).revokeCredential(credentialHash);
     await expect(registry.connect(issuer).issueCredential(credentialHash))
-      .to.be.revertedWith("Credential already issued");
+      .to.be.revertedWithCustomError(registry, "CredentialAlreadyIssued");
   });
 
   // ===== getCredential =====

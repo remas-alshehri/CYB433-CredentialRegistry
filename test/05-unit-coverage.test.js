@@ -106,13 +106,13 @@ describe("CredentialRegistry", function () {
     it("TC11 rejects an empty hash", async function () {
       const { registry, uniA } = await loadFixture(issuerFixture);
       await expect(registry.connect(uniA).issueCredential(ethers.ZeroHash))
-        .to.be.revertedWith("Invalid credential hash");
+        .to.be.revertedWithCustomError(registry, "InvalidCredentialHash");
     });
 
     it("TC12 rejects a duplicate hash, even from another university", async function () {
       const { registry, uniB } = await loadFixture(issuedFixture);
       await expect(registry.connect(uniB).issueCredential(HASH))
-        .to.be.revertedWith("Credential already issued");
+        .to.be.revertedWithCustomError(registry, "CredentialAlreadyIssued");
     });
   });
 
@@ -157,7 +157,7 @@ describe("CredentialRegistry", function () {
       await expect(registry.connect(uniA).revokeCredential(HASH))
         .to.be.revertedWithCustomError(registry, "CredentialAlreadyRevoked");
       await expect(registry.connect(uniA).issueCredential(HASH))
-        .to.be.revertedWith("Credential already issued");
+        .to.be.revertedWithCustomError(registry, "CredentialAlreadyIssued");
     });
 
     it("TC19 keeps old credentials valid but blocks a removed issuer", async function () {

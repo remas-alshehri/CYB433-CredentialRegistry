@@ -9,7 +9,7 @@ contract CredentialRegistry {
 
     struct Credential {
         address issuer;
-        uint256 issuedAt;
+        uint64 issuedAt;
         CredentialStatus status;
     }
 
@@ -29,16 +29,13 @@ contract CredentialRegistry {
         emit RegistryCreated(msg.sender);
     }
     function issueCredential(bytes32 credentialHash) external onlyIssuer {
-        require(credentialHash != bytes32(0), "Invalid credential hash");
+        if (credentialHash == bytes32(0)) revert InvalidCredentialHash();
 
-        require(
-            credentials[credentialHash].status == CredentialStatus.NotIssued,
-            "Credential already issued"
-        );
+        if (credentials[credentialHash].status != CredentialStatus.NotIssued) revert CredentialAlreadyIssued(credentialHash);
 
         credentials[credentialHash] = Credential({
             issuer: msg.sender,
-            issuedAt: block.timestamp,
+            issuedAt: uint64(block.timestamp),
             status: CredentialStatus.Active
         });
 
@@ -49,6 +46,8 @@ contract CredentialRegistry {
 
     // ===== Access Control: Errors =====
     error NotAdmin();
+    error InvalidCredentialHash();
+    error CredentialAlreadyIssued(bytes32 credentialHash);
     error NotAuthorisedIssuer();
     error ZeroAddress();
     error IssuerAlreadyAuthorised(address issuer);

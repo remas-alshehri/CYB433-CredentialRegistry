@@ -1,0 +1,88 @@
+
+  Setup
+    ✔ sets the deployer as admin
+    ✔ emits RegistryCreated on deployment
+
+  Access Control & Issuer Management
+    ✔ sets deployer as admin
+    ✔ admin can add an issuer and emits event
+    ✔ rejects non-admin adding an issuer
+    ✔ rejects zero address
+    ✔ rejects duplicate issuer
+    ✔ admin can remove an issuer and emits event
+    ✔ rejects removing an unauthorised issuer
+    ✔ rejects non-admin removing an issuer
+
+  Credential Issuance
+    ✔ allows an authorised issuer to issue a credential
+    ✔ emits CredentialIssued with correct details
+    ✔ rejects an unauthorised issuer
+    ✔ rejects an empty credential hash
+    ✔ rejects duplicate credentials
+    ✔ rejects a removed issuer
+
+  Credential Verification & Revocation
+    ✔ verifies an active credential
+    ✔ allows anyone to verify a credential
+    ✔ rejects a revoked credential
+    ✔ rejects a credential that was never issued
+    ✔ allows the issuing authority to revoke and updates the status
+    ✔ emits CredentialRevoked with correct details
+    ✔ rejects revoking a credential that does not exist
+    ✔ rejects revoking a credential twice
+    ✔ rejects another issuer revoking a credential it did not issue
+    ✔ rejects an unauthorised account revoking
+    ✔ does not allow re-issuing a revoked credential
+    ✔ returns issuer, issue time and status
+    ✔ rejects reading a credential that does not exist
+
+  CredentialRegistry
+    Deployment and issuer management
+      ✔ TC01 sets the deployer as admin
+      ✔ TC02 lets the admin add an issuer and emits IssuerAdded
+      ✔ TC03 rejects addIssuer from a non-admin
+      ✔ TC04 rejects the zero address
+      ✔ TC05 rejects a duplicate issuer
+      ✔ TC06 lets the admin remove an issuer and emits IssuerRemoved
+      ✔ TC07 rejects invalid or unauthorised issuer removal
+    Issuance
+      ✔ TC08 issues a credential and emits CredentialIssued
+      ✔ TC09 stores issuer, timestamp and Active status
+      ✔ TC10 rejects issuance by a non-issuer, including the admin
+      ✔ TC11 rejects an empty hash
+      ✔ TC12 rejects a duplicate hash, even from another university
+    Verification and revocation
+      ✔ TC13 lets anyone verify an active credential
+      ✔ TC14 reports an unknown hash as invalid and not found
+      ✔ TC15 lets the issuing university revoke
+      ✔ TC16 rejects revocation by another university
+      ✔ TC17 rejects revoking a non-existent credential
+      ✔ TC18 rejects double revocation and re-issuance
+      ✔ TC19 keeps old credentials valid but blocks a removed issuer
+    Extra edge cases
+      ✔ TC20 emits RegistryCreated on deployment
+      ✔ TC21 rejects revocation by the admin or an outsider
+      ✔ TC22 revoking one credential does not affect another
+
+·-------------------------------------------|---------------------------|-------------|-----------------------------·
+|           Solc version: 0.8.24            ·  Optimizer enabled: true  ·  Runs: 200  ·  Block limit: 60000000 gas  │
+············································|···························|·············|······························
+|  Methods                                                                                                          │
+·······················|····················|·············|·············|·············|···············|··············
+|  Contract            ·  Method            ·  Min        ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
+·······················|····················|·············|·············|·············|···············|··············
+|  CredentialRegistry  ·  addIssuer         ·      45715  ·      45727  ·      45723  ·           49  ·          -  │
+·······················|····················|·············|·············|·············|···············|··············
+|  CredentialRegistry  ·  issueCredential   ·          -  ·          -  ·      48676  ·           26  ·          -  │
+·······················|····················|·············|·············|·············|···············|··············
+|  CredentialRegistry  ·  removeIssuer      ·          -  ·          -  ·      23805  ·            6  ·          -  │
+·······················|····················|·············|·············|·············|···············|··············
+|  CredentialRegistry  ·  revokeCredential  ·          -  ·          -  ·      31401  ·           10  ·          -  │
+·······················|····················|·············|·············|·············|···············|··············
+|  Deployments                              ·                                         ·  % of limit   ·             │
+············································|·············|·············|·············|···············|··············
+|  CredentialRegistry                       ·          -  ·          -  ·     482735  ·        0.8 %  ·          -  │
+·-------------------------------------------|-------------|-------------|-------------|---------------|-------------·
+
+  51 passing (1s)
+
