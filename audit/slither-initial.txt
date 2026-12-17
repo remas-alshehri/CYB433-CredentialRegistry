@@ -1,0 +1,68 @@
+﻿'npx hardhat clean' running (wd: C:\Projects\CYB433-CredentialRegistry)
+'npx hardhat clean --global' running (wd: C:\Projects\CYB433-CredentialRegistry)
+Problem executing hardhat: ظùç injected env (0) from .env
+ظùç injected env (0) from .env
+
+'npx hardhat compile --force' running (wd: C:\Projects\CYB433-CredentialRegistry)
+slither : INFO:Detectors:
+At line:1 char:1
++ slither . --filter-paths "node_modules" 2>&1 | Out-File -Encoding utf 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:Detectors::String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: incorrect-equality
+CredentialRegistry.verifyCredential(bytes32) 
+(contracts/CredentialRegistry.sol#105-107) uses a dangerous strict 
+equality:
+	- credentials[credentialHash].status == CredentialStatus.Active 
+(contracts/CredentialRegistry.sol#106)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+#dangerous-strict-equalities
+INFO:Detectors:
+Detector: timestamp
+CredentialRegistry.issueCredential(bytes32) 
+(contracts/CredentialRegistry.sol#31-46) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(credentials[credentialHash].status == 
+CredentialStatus.NotIssued,Credential already issued) 
+(contracts/CredentialRegistry.sol#34-37)
+CredentialRegistry.verifyCredential(bytes32) 
+(contracts/CredentialRegistry.sol#105-107) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- credentials[credentialHash].status == CredentialStatus.Active 
+(contracts/CredentialRegistry.sol#106)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+#block-timestamp
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues 
+(https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/CredentialRegistry.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+#incorrect-versions-of-solidity
+INFO:Detectors:
+Detector: naming-convention
+Parameter CredentialRegistry.addIssuer(address)._issuer 
+(contracts/CredentialRegistry.sol#73) is not in mixedCase
+Parameter CredentialRegistry.removeIssuer(address)._issuer 
+(contracts/CredentialRegistry.sol#81) is not in mixedCase
+Parameter CredentialRegistry.isAuthorisedIssuer(address)._issuer 
+(contracts/CredentialRegistry.sol#88) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+Detector: immutable-states
+CredentialRegistry.admin (contracts/CredentialRegistry.sol#16) should 
+be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation
+#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (1 contracts with 102 detectors), 8 result(s) 
+found
