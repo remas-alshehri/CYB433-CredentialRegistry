@@ -3,11 +3,8 @@
 'npx hardhat compile --force' running (wd: C:\Projects\CYB433-CredentialRegistry)
 INFO:Detectors:
 Detector: timestamp
-CredentialRegistry.issueCredential(bytes32) (contracts/CredentialRegistry.sol#31-46) uses timestamp for comparisons
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#104-107) uses timestamp for comparisons
 	Dangerous comparisons:
-	- require(bool,string)(credentials[credentialHash].status == CredentialStatus.NotIssued,Credential already issued) (contracts/CredentialRegistry.sol#34-37)
-CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#105-108) uses timestamp for comparisons
-	Dangerous comparisons:
-	- status > CredentialStatus.NotIssued && status < CredentialStatus.Revoked (contracts/CredentialRegistry.sol#107)
+	- status > CredentialStatus.NotIssued && status < CredentialStatus.Revoked (contracts/CredentialRegistry.sol#106)
 Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
-INFO:Slither:. analyzed (1 contracts with 102 detectors), 2 result(s) found
+INFO:Slither:. analyzed (1 contracts with 102 detectors), 1 result(s) found
