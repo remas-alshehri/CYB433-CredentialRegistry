@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.24;
 contract CredentialRegistry {
     enum CredentialStatus {
         NotIssued,
@@ -13,7 +13,7 @@ contract CredentialRegistry {
         CredentialStatus status;
     }
 
-    address public admin;
+    address public immutable admin;
     mapping(address => bool) internal authorisedIssuers;
     mapping(bytes32 => Credential) internal credentials;
 
@@ -70,23 +70,23 @@ contract CredentialRegistry {
     }
 
     // ===== Issuer Management =====
-    function addIssuer(address _issuer) external onlyAdmin {
-        if (_issuer == address(0)) revert ZeroAddress();
-        if (authorisedIssuers[_issuer]) revert IssuerAlreadyAuthorised(_issuer);
+    function addIssuer(address issuerAddress) external onlyAdmin {
+        if (issuerAddress == address(0)) revert ZeroAddress();
+        if (authorisedIssuers[issuerAddress]) revert IssuerAlreadyAuthorised(issuerAddress);
 
-        authorisedIssuers[_issuer] = true;
-        emit IssuerAdded(_issuer, msg.sender);
+        authorisedIssuers[issuerAddress] = true;
+        emit IssuerAdded(issuerAddress, msg.sender);
     }
 
-    function removeIssuer(address _issuer) external onlyAdmin {
-        if (!authorisedIssuers[_issuer]) revert IssuerNotAuthorised(_issuer);
+    function removeIssuer(address issuerAddress) external onlyAdmin {
+        if (!authorisedIssuers[issuerAddress]) revert IssuerNotAuthorised(issuerAddress);
 
-        authorisedIssuers[_issuer] = false;
-        emit IssuerRemoved(_issuer, msg.sender);
+        authorisedIssuers[issuerAddress] = false;
+        emit IssuerRemoved(issuerAddress, msg.sender);
     }
 
-    function isAuthorisedIssuer(address _issuer) public view returns (bool) {
-        return authorisedIssuers[_issuer];
+    function isAuthorisedIssuer(address issuerAddress) public view returns (bool) {
+        return authorisedIssuers[issuerAddress];
     }
 
 // ===== Verification & Revocation: Errors =====
@@ -103,7 +103,8 @@ event CredentialRevoked(
 
 // ===== Verification (public) =====
 function verifyCredential(bytes32 credentialHash) external view returns (bool) {
-    return credentials[credentialHash].status == CredentialStatus.Active;
+    CredentialStatus status = credentials[credentialHash].status;
+ return status > CredentialStatus.NotIssued && status < CredentialStatus.Revoked;
 }
 
 // ===== Revocation (issuer only) =====
