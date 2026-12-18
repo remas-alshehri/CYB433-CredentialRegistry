@@ -14,7 +14,7 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 
 |---|------|-----------|------|
 
-| 1 | | | Project setup & data model |
+| 1 | Remas Abdulaziz Al-Sheheri | 4451644 | Project setup & data model |
 
 | 2 | | | Access control & issuer management |
 
