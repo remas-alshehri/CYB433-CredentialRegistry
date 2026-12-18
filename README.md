@@ -18,7 +18,7 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 
 | 2 | | | Access control & issuer management |
 
-| 3 | | | Credential issuance |
+| 3 | Raghad Abduljalil Hadi | 4350633 | Credential issuance |
 
 | 4 | Safa Mohammed Al-harbi | 4451805 | Verification & revocation |
 
