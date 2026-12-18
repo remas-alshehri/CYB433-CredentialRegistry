@@ -14,21 +14,21 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 
 |---|------|-----------|------|
 
-| 1 | | | Project setup \& data model |
+| 1 | | | Project setup & data model |
 
-| 2 | | | Access control \& issuer management |
+| 2 | | | Access control & issuer management |
 
 | 3 | | | Credential issuance |
 
-| 4 | | | Verification \& revocation |
+| 4 | | | Verification & revocation |
 
-| 5 | | | Unit testing \& coverage |
+| 5 | | | Unit testing & coverage |
 
-| 6 | | | Security audit \& fixes |
+| 6 | | | Security audit & fixes |
 
-| 7 | | | Gas measurement \& optimisation |
+| 7 | | | Gas measurement & optimisation |
 
-| 8 | Layan Abdulrahman Aljohani | 4454553 | Deployment \& verification |
+| 8 | Layan Abdulrahman Aljohani | 4454553 | Deployment & verification |
 
 ## 
 
@@ -80,14 +80,14 @@ slither .                       # static analysis (pip install slither-analyzer)
 1. Copy `.env.example` to `.env` and fill in the values (never commit `.env`):
 
 ```
-   SEPOLIA\_RPC\_URL=<your Sepolia RPC URL>
-   PRIVATE\_KEY=<private key of a NEW course-only test wallet, 0x-prefixed>
-   ETHERSCAN\_API\_KEY=<your Etherscan API key>
+SEPOLIA_RPC_URL=<your Sepolia RPC URL>
+PRIVATE_KEY=<private key of a NEW course-only test wallet, 0x-prefixed>
+ETHERSCAN_API_KEY=<your Etherscan API key>
    ```
 
 2. Fund the wallet with Sepolia test ETH from a faucet.
 3. Deploy: `npx hardhat run scripts/deploy.js --network sepolia`
-4. Verify: `npx hardhat verify --network sepolia <CONTRACT\_ADDRESS>` (the constructor takes no arguments)
+4. Verify: `npx hardhat verify --network sepolia <CONTRACT_ADDRESS>` (the constructor takes no arguments)
 5. Send live transactions: `npx hardhat run scripts/interact.js --network sepolia`
 
 ## Security notes
