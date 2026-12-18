@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contract": "CredentialRegistry",
+  "address": "0x1aC909F39616187B05f19c6b4cA43223DAa492Eb",
+  "admin": "0x1f799ED2467197BfBE15a707ee500415F1B39d98",
+  "deployTxHash": "0x8293a4e27bdd7727b6b4b93b13d849baab4ed45df8d2a7b4c90e2cb0c1c60837",
+  "blockNumber": 12363170,
+  "gasUsed": "3273767",
+  "deployedAt": "2026-12-18T13:52:28.025Z"
+}

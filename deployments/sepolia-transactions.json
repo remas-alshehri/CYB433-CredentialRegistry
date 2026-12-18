@@ -1,0 +1,29 @@
+{
+  "contract": "0x1aC909F39616187B05f19c6b4cA43223DAa492Eb",
+  "transactions": [
+    {
+      "label": "1. addIssuer(deployer)",
+      "hash": "0xe7ccbdc4ccf14a1715de3d381d0c98a3d0fcbc9ef9141bb67428f3f90fdde064",
+      "block": 12363366,
+      "gasUsed": "127747"
+    },
+    {
+      "label": "2. issueCredential(hashA)",
+      "hash": "0xc59a2c6e8d3320c5a5ab5732bf64863237ad4ec8f5bdaac019e6a2977d0e345f",
+      "block": 12363367,
+      "gasUsed": "130696"
+    },
+    {
+      "label": "3. issueCredential(hashB)",
+      "hash": "0xbdc7c0d4199dbf68786d3b8637950997546505aabdb2414cf4450bfdf19a1934",
+      "block": 12363368,
+      "gasUsed": "130696"
+    },
+    {
+      "label": "4. revokeCredential(hashB)",
+      "hash": "0x0408b55d2f9c4da4e1687889f4ffc21656d8fa754a27eb35df75b2a19866d0e3",
+      "block": 12363369,
+      "gasUsed": "32601"
+    }
+  ]
+}
