@@ -24,7 +24,7 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 
 | 5 | | | Unit testing & coverage |
 
-| 6 | | | Security audit & fixes |
+| 6 | Leen Ahmed Al-oufi | 4451074 | Security audit & fixes |
 
 | 7 | | | Gas measurement & optimisation |
 
