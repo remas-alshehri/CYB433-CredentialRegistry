@@ -29,7 +29,7 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 |-|-|
 |Contract address|0x1aC909F39616187B05f19c6b4cA43223DAa492Eb|
 |Etherscan (verified)|https://sepolia.etherscan.io/address/0x1aC909F39616187B05f19c6b4cA43223DAa492Eb#code|
-|Deployment tx|0x8293a4e27bdd7727b6b4b93b13d849ba<br />ab4ed45df8d2a7b4c90e2cb0c1c60837|
+|Deployment tx|0x8293a4e27bdd7727b6b4b93b13d849baab4ed45df8d2a7b4c90e2cb0c1c60837|
 
 Live write transactions: see `deployments/sepolia-transactions.json` (addIssuer, issueCredential x2, revokeCredential).
 
