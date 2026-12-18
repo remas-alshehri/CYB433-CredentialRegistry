@@ -1,6 +1,6 @@
 # CYB433-CredentialRegistry
 
-Academic Credentials Registry: an Ethereum smart contract that lets approved universities issue, revoke and publicly verify degree credentials. Only a hash of each credential is stored on-chain; no personal data is ever written to the ledger.
+Academic Credentials Registry: an Ethereum smart contract that enables authorised universities to issue and revoke academic credentials and allows anyone to verify them. Each credential is identified by its hash and associated with the issuer's address, issuance timestamp and current status. Student names, IDs and grades remain off-chain.
 
 Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cybersecurity), Group 12.
 
@@ -46,7 +46,7 @@ Live write transactions: see `deployments/sepolia-transactions.json` (addIssuer,
 
 * **Roles:** Admin (adds/removes universities), Issuer (authorised university: issues and revokes its own credentials), Public (anyone can verify).
 * **Credential states:** `NotIssued` → `Active` → `Revoked` (final).
-* **Privacy:** only `bytes32` hashes are stored; names, IDs and grades stay off-chain.
+* **Privacy:** Credential hashes and associated metadata are stored on-chain, while student names, IDs and grades remain off-chain.
 
 ## Repository layout
 
