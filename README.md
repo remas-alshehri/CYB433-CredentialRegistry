@@ -6,31 +6,22 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 
 
 
-\## Team members
+## Team members
 
 
 
 | # | Name | Student ID | Part |
-
 |---|------|-----------|------|
-
 | 1 | Remas Abdulaziz Al-Sheheri | 4451644 | Project setup & data model |
-
-| 2 | | | Access control & issuer management |
-
+| 2 | Joud Ahmed Al-ghadhiyyah| 4450029 | Access control & issuer management |
 | 3 | Raghad Abduljalil Hadi | 4350633 | Credential issuance |
-
 | 4 | Safa Mohammed Al-harbi | 4451805 | Verification & revocation |
-
-| 5 | | | Unit testing & coverage |
-
+| 5 | Layan Abdulqader sadiq | 4454686 | Unit testing & coverage |
 | 6 | Leen Ahmed Al-oufi | 4451074 | Security audit & fixes |
-
-| 7 | | | Gas measurement & optimisation |
-
+| 7 | Dhai Nasser Al-harbi | 4450974 | Gas measurement & optimisation |
 | 8 | Layan Abdulrahman Aljohani | 4454553 | Deployment & verification |
 
-## 
+
 
 ## Deployment (Sepolia testnet)
 
@@ -71,7 +62,7 @@ cd CYB433-CredentialRegistry
 npm install
 npm test                        # unit tests
 npm run coverage                # coverage report
-REPORT\_GAS=true npx hardhat test   # gas report (PowerShell: $env:REPORT\_GAS="true"; npx hardhat test)
+REPORT_GAS=true npx hardhat test   # gas report (PowerShell: $env:REPORT_GAS="true"; npx hardhat test)
 slither .                       # static analysis (pip install slither-analyzer)
 ```
 
@@ -83,7 +74,7 @@ slither .                       # static analysis (pip install slither-analyzer)
 SEPOLIA_RPC_URL=<your Sepolia RPC URL>
 PRIVATE_KEY=<private key of a NEW course-only test wallet, 0x-prefixed>
 ETHERSCAN_API_KEY=<your Etherscan API key>
-   ```
+```
 
 2. Fund the wallet with Sepolia test ETH from a faucet.
 3. Deploy: `npx hardhat run scripts/deploy.js --network sepolia`
