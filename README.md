@@ -20,7 +20,7 @@ Course: CYB433 – Blockchain Technologies, Taibah University (Department of Cyb
 
 | 3 | | | Credential issuance |
 
-| 4 | | | Verification & revocation |
+| 4 | Safa Mohammed Al-harbi | 4451805 | Verification & revocation |
 
 | 5 | | | Unit testing & coverage |
 
